@@ -1,10 +1,10 @@
 # PaperHeat
-Past-paper topic heatmaps for engineering students. **Status: phase 1 of 3.**
+Past-paper topic heatmaps for engineering students. **Status: phase 2 of 3.**
 
 ```mermaid
 flowchart LR
   PDF --> I[ingestion] --> DB[(SQLite)] --> T[topics: embeddings or TF-IDF] --> H[heatmap API]
-  H -.planned.-> S[scoring + scheduler] -.planned.-> UI[React UI]
+  H --> S[scoring + scheduler] -.planned.-> UI[React UI]
 ```
 
 ## Run (Python 3.11+)
@@ -24,6 +24,14 @@ curl -F course_code=DEMO101 -F year=2025 -F exam_type=final \
 curl -H "Content-Type: application/json" -d @../samples/syllabus.json \
      http://localhost:8000/api/heatmap
 ```
+
+## Study plans (from `backend/`)
+```bash
+curl -H "Content-Type: application/json" -d @../samples/plan.json http://localhost:8000/api/plans
+curl -X PATCH http://localhost:8000/api/plans/1/blocks/1
+curl "http://localhost:8000/api/plans/1/export?format=md"
+```
+Priority = frequency weight x (0.2 + 0.8 x weakness gap).
 
 ## Limitations
 - No OCR. Scanned PDFs are rejected; a partly scanned PDF may lose pages silently.

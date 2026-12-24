@@ -1,0 +1,9 @@
+{"course_code": "DEMO101",
+ "topics": [
+  {"name": "Hashing", "keywords": ["hash table", "collision"]},
+  {"name": "Graphs", "keywords": ["dijkstra", "shortest path"]},
+  {"name": "Balanced Trees", "keywords": ["avl", "rotation"]}
+ ],
+ "scores": {"Hashing": 80, "Graphs": 50, "Balanced Trees": 20},
+ "settings": {"start_date": "2026-12-26", "days": 7, "daily_hours": 3,
+              "study_start": "21:00", "sleep": "03:00", "off_weekdays": [], "busy": []}}
