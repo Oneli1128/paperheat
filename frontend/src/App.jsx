@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Heatmap from "./Heatmap.jsx";
+import Plan from "./Plan.jsx";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const EXAMPLE = "Hashing: hash table, collision\nGraphs: dijkstra, shortest path\nBalanced Trees: avl, rotation";
@@ -127,11 +128,7 @@ export default function App() {
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={plan.priorities}><XAxis dataKey="topic" /><YAxis /><Tooltip /><Bar dataKey="priority" fill="#ea580c" /></BarChart>
           </ResponsiveContainer>
-          <ul>{plan.blocks.map((b) => (
-            <li key={b.id}><label className={b.completed ? "text-slate-400 line-through" : ""}>
-              <input type="checkbox" checked={b.completed} onChange={() => toggle(b.id)} /> {b.start.replace("T", " ")} to {b.end.slice(11)}: {b.topic}
-            </label></li>
-          ))}</ul>
+          <Plan plan={plan} toggle={toggle} />
           <p className="space-x-4 underline">
             <a href={`/api/plans/${plan.id}/export?format=md`} target="_blank">Markdown</a>
             <a href={`/api/plans/${plan.id}/export?format=json`} target="_blank">JSON</a>
