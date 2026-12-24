@@ -1,10 +1,10 @@
 # PaperHeat
-Past-paper topic heatmaps for engineering students. **Status: phase 2 of 3.**
+Past-paper topic heatmaps for engineering students. **Status: phase 3 of 3.**
 
 ```mermaid
 flowchart LR
   PDF --> I[ingestion] --> DB[(SQLite)] --> T[topics: embeddings or TF-IDF] --> H[heatmap API]
-  H --> S[scoring + scheduler] -.planned.-> UI[React UI]
+  H --> S[scoring + scheduler] --> UI[React UI]
 ```
 
 ## Run (Python 3.11+)
@@ -32,6 +32,15 @@ curl -X PATCH http://localhost:8000/api/plans/1/blocks/1
 curl "http://localhost:8000/api/plans/1/export?format=md"
 ```
 Priority = frequency weight x (0.2 + 0.8 x weakness gap).
+
+## Web UI
+With the API running, in a second terminal (Node 22.12+):
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open http://localhost:5173. Or run both with `docker compose up`.
 
 ## Limitations
 - No OCR. Scanned PDFs are rejected; a partly scanned PDF may lose pages silently.
