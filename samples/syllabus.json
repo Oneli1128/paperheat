@@ -1,0 +1,5 @@
+{"course_code": "DEMO101", "topics": [
+  {"name": "Hashing", "keywords": ["hash table", "collision"]},
+  {"name": "Graphs", "keywords": ["dijkstra", "shortest path"]},
+  {"name": "Balanced Trees", "keywords": ["avl", "rotation"]}
+]}

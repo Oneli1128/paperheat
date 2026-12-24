@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn[standard]
+python-multipart
+pydantic>=2
+PyMuPDF
+SQLAlchemy>=2
+scikit-learn
+pytest
