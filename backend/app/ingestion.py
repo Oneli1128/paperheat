@@ -59,4 +59,7 @@ def segment(pages: list[str]) -> list[Question]:
             number_at = m.start(1)  # leading blank lines may sit on the previous page
             page = sum(1 for o in offsets if o <= number_at)
             questions.append(Question(int(m.group(1)), body, page))
+     # A paper with no numbering but a single "(a)" is one multi-part question.
+    if not starts and len(re.findall(r"^\s*\(a\)", full, re.M)) == 1:
+        questions.append(Question(1, " ".join(full.split()), 1))
     return questions
